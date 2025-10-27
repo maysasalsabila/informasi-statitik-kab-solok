@@ -1,0 +1,139 @@
+<html>  <!--memulai html-->
+<head>  <!--kepala dokumen html-->
+    <title>SISTEM INFORMASI STATISTIK ACARA 4 HTML_MAYSA</title> <!--judul page yang tampil di website-->
+</head> <!-- menutup kepala dokumen html-->
+<body style="background-color:whitesmoke"> <!--mengatur warna body website-->
+    <p style="text-align: left; 
+                background-color: lightcyan; 
+                padding:8px; width:45px; 
+                border-radius: 10px;">Login</p><!--membuat teks login dengan style rata kiri dan backgroun berwarna ligthcyan dan ukuran padding,lebar, dan border seperti pada kode-->
+    <hr> <!--memberi pembatas berupa garis-->
+        <center><img src="solok.jpeg" style="width: 5%; height: auto;"></center><!--menambahkan gambar dari folder yang sama dengan style rata tengah,lebar 5% dari layar, dan tiggi menyesuaikan otomatis-->
+    <hr> <!--memberi pembatas berupa garis-->
+    <center><h1 style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif">SISTEM INFORMASI STATISTIK</h1></center><!--menambahkan teks rata tengah sebagai header1 dan jenis font sesuai script-->
+    <center><h2 style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif">KABUPATEN SOLOK</h2> </center><!--menambahkan teks rata tengah sebagai header2 dan jenis font sesuai script-->
+<hr><!--memberi pembatas berupa garis-->
+<p style="text-align: center; 
+                background-color:lightcyan;
+                 padding-inline-end: 100%; 
+                 width:100%; 
+                 font-family:Arial, Helvetica, sans-serif">
+                 LAJU PERTUMBUHAN PENDUDUK MENURUT KECAMATAN</p><!--menambahkan teks sepanjang layar dengan script seperti pada script dilengkapi background-->
+<hr><!--memberi pembatas berupa garis-->
+    <style> /*memulai css untuk mengatur style website*/
+        .container{display: flex; 
+                justify-content:Left; 
+                align-items: flex-start; 
+                gap:50px;
+                margin-top: 20px}/*Mengatur layout elemen agar sejajar ke kiri dengan jarak antar elemen 50px*/
+        table{width:60%; 
+                background-color:white; 
+                border-color:pink; 
+                border:2px solid black; 
+                padding:5px; 
+                font-family:Arial, Helvetica, sans-serif}/*Mengatur tabel: lebar 60%, warna latar putih, border hitam 2px, dan font Arial*/
+        th,td{text-align:left; 
+                border:2px solid black;}/*Header dan sel tabel rata kiri dengan garis tepi hitam*/
+        img{width:35%;
+                height:auto}/*Mengatur ukuran gambar agar lebar 35% dan tinggi otomatis menyesuaikan*/
+        .caption-box{background-color:lightyellow;
+                border:2px solid black;border-radius:20px;text-align:center;margin-top: 20px; font-family:Arial, Helvetica, sans-serif}/*Kotak keterangan dengan latar kuning muda, border hitam, dan teks tengah*/
+        tr:hover{background-color:lightpink}/*Memberi efek warna pink saat kursor diarahkan ke baris tabel*/
+    </style><!--mengakhiri CSS-->
+<div class="caption-box"><!--Membuat kotak keterangan sumber data dengan desain dari class .caption-box-->
+    Data Bersumber Dari Badan Pusat Statistik Kabupaten Solok Tahun 2024
+</div>
+<hr><!--memberi pembatas berupa garis-->
+<input type="text" id="searchInput" placeholder="Cari Kecamatan..." style="margin:15px; padding:5px; width:100%;"><!--Kolom input teks untuk mencari kecamatan di tabel-->
+<script>//Memulai bagian JavaScript untuk interaktivitas//
+//fungsi untuk mencari data di tabel berdasarkan teks yang di-input//
+function searchTable() {
+  const input = document.getElementById("searchInput").value.toLowerCase();//Mengambil nilai input pencarian dan mengubahnya menjadi huruf kecil//
+  const rows = document.querySelectorAll("table tr");//Mengambil semua baris dalam tabel//
+  //Mengecek setiap baris tabel//
+  rows.forEach((row, index) => {
+    if (index === 0) return; // lewati baris header//
+    const kecamatan = row.cells[0].textContent.toLowerCase();//Mengambil teks di kolom pertama//
+    row.style.display = kecamatan.includes(input) ? "" : "none";});}//Menyembunyikan baris jika tidak cocok dengan kata pencarian//
+//Menjalankan fungsi pencarian setiap kali pengguna mengetik//
+document.getElementById("searchInput").addEventListener("keyup", searchTable);
+</script><!--menutup bagian javascript-->
+<body><!--membuka kembali body web-->
+    <div class="container"><!--Wadah utama tabel dan gambar dengan layout fleksibel-->
+<table><!--membuka tabel-->
+<!--Baris pertama tabel dengan dua kolom: Kecamatan dan Laju Pertumbuhan, berwarna plum-->
+<tr>
+<th style="width:70%; background-color:plum; text-align:center">KECAMATAN</th>
+<th style="width:30%; background-color:plum; text-align:center">LAJU PERTUMBUHAN</th>
+</tr>
+<!--memasukkan data pada tabel sesuai data tr utuk menambah baris dan td untuk menambah kolom-->
+<tr>
+    <td>Pantai Cermin</td>
+    <td>0,010</td>
+</tr>
+<tr>
+    <td>Lembah Gumanti</td>
+    <td>0,015</td>
+</tr>
+<tr>
+    <td>Hiliran Gumanti</td>
+    <td>0,014</td>
+</tr>
+<tr>
+    <td>Payung Sekaki</td>
+    <td>0,013</td>
+</tr>
+<tr>
+    <td>Tigo Lurah</td>
+    <td>0,014</td>
+</tr>
+<tr>
+    <td>Lembang Jaya</td>
+    <td>0,016</td>
+</tr>
+<tr>
+    <td>Danau Kembar</td>
+    <td>0,018</td>
+</tr>
+<tr>
+    <td>Gunung Talang</td>
+    <td>0,014</td>
+</tr>
+<tr>
+    <td>Bukit Sundi</td>
+    <td>0,014</td>
+</tr>
+<tr>
+    <td>IX Sungai Lusi</td>
+    <td>0,010</td>
+</tr>
+<tr>
+    <td>Kubung</td>
+    <td>0,012</td>
+</tr>
+<tr>
+    <td>X Koto Diatas</td>
+    <td>0,005</td>
+</tr>
+<tr>
+    <td>X Koto Singkarak</td>
+    <td>0,007</td>
+</tr>
+<tr>
+    <td>junjung Sirih</td>
+    <td>0,008</td>
+</tr>
+<tr>
+    <td>Kabupaten Solok</td>
+    <td>0,013</td>
+</tr>
+</table><!--menutup bagian tabel-->
+ <img src="PETA SOLOK.png" width="200" alt="Peta Kabupaten Solok" style="display:inline-block; vertical-align: top;"><!--Menampilkan gambar peta Kabupaten Solok di samping tabel-->
+</body><!--menutup isi halam-->
+</html> <!--menutup seluruh html-->
+
+
+
+
+
+
